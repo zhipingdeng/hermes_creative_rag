@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from src.database.connection import init_db
 from src.api.routes import documents, search, chat
+from src.api.v1.chat import chat_router
 
 
 @asynccontextmanager
@@ -44,5 +45,6 @@ def create_app() -> FastAPI:
     app.include_router(documents.router, prefix="/api/documents", tags=["documents"])
     app.include_router(search.router, prefix="/api/search", tags=["search"])
     app.include_router(chat.router, prefix="/api/chat", tags=["chat"])
+    app.include_router(chat_router, prefix="/api/v1/chat", tags=["chat-v1"])
 
     return app
